@@ -1,3 +1,7 @@
+-- CloudBooks: ejecutar una sola vez con sqlcmd -b sobre una base nueva y vacía.
+-- Contiene migraciones EF Core hasta 20261113161714 y datos exclusivamente académicos.
+-- No ejecutar sobre bases de trabajo ni sobre una base creada mediante migraciones.
+
 IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
 BEGIN
     CREATE TABLE [__EFMigrationsHistory] (
@@ -1077,6 +1081,25 @@ ALTER TABLE [CorreosPendientes] ADD [TextoPlano] nvarchar(max) NULL;
 
 INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
 VALUES (N'20261105025022_TextoPlanoCorreo', N'10.0.14');
+
+COMMIT;
+GO
+
+-- Migraciones posteriores a la semilla.
+BEGIN TRANSACTION;
+ALTER TABLE [CorreosPendientes] ADD [ComprobantePdf] varbinary(max) NULL;
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20261113161600_ComprobanteCorreo', N'10.0.14');
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+ALTER TABLE [CorreosPendientes] ADD [LogoCorreo] varbinary(max) NULL;
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20261113161714_LogoCorreo', N'10.0.14');
 
 COMMIT;
 GO

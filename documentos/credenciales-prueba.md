@@ -6,13 +6,18 @@ La cuenta institucional incluye un perfil ficticio de demostración para probar 
 
 Contraseña de todas las cuentas: `CloudBooksDemo2026!`
 
-| Cuenta | Rol |
-| --- | --- |
-| admin.dominick@cloudbooks.local | Administrador |
-| admin.yeisson@cloudbooks.local | Administrador |
-| asesor@cloudbooks.local | AsesorVentas |
-| cliente@cloudbooks.local | ClienteMinorista |
-| institucion@cloudbooks.local | ClienteInstitucional |
+Accede desde `/Cuenta/Ingresar`. Los cinco perfiles de la guía incluyen un visitante anónimo y cuatro roles autenticados; las cinco cuentas siguientes incluyen dos administradores. Los correos y los perfiles de cliente y asesor son ficticios; los nombres de los administradores corresponden a los integrantes del equipo.
+
+| Nombre | Cuenta | Rol | Recorrido y límite principal |
+| --- | --- | --- | --- |
+| Visitante | Sin cuenta ni contraseña | Anónimo | `/Catalogo` y `/Carrito`; debe iniciar sesión para finalizar una compra o solicitar cotización. |
+| Dóminick Ricardo Cifuentes Tomás | `admin.dominick@cloudbooks.local` | Administrador | `/Administracion`: pedidos, métricas y catálogo; las cuentas administrativas están protegidas en la gestión de roles. |
+| Yeisson Alexander Poroj Toc | `admin.yeisson@cloudbooks.local` | Administrador | `/Administracion`: las mismas funciones administrativas. |
+| Andrea Morales | `asesor@cloudbooks.local` | AsesorVentas | `/Asesor`: solicitudes asignadas y emisión de cotizaciones; no accede a Administración. |
+| María López | `cliente@cloudbooks.local` | ClienteMinorista | `/Catalogo`, `/Carrito` y `/Pedidos`; no accede a Administración ni a las solicitudes comerciales institucionales. |
+| Carlos Méndez | `institucion@cloudbooks.local` | ClienteInstitucional | `/Solicitudes` y `/Cotizaciones`: solicitar y responder cotizaciones; no accede a Administración. |
+
+La cuenta institucional inicial ya dispone del rol y perfil «Biblioteca Horizonte». Una cuenta minorista nueva solicita acceso en `/Instituciones/Solicitar`; un administrador debe aprobarla antes de que obtenga el rol institucional. La cuenta de demostración no necesita repetir esa aprobación. Los datos iniciales se crean automáticamente solo en Development; el SQL los incluye explícitamente mediante hashes compatibles con Identity, por lo que también debe reservarse para una base académica aislada.
 
 ## Tarjetas ficticias
 
